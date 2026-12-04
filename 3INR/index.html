@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>₹3 Luxury Store</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background-color: #0f172a;
+        color: #f8fafc;
+        line-height: 1.5;
+      }
+
+      /* Sticky Top Navigation */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(15, 23, 42, 0.9);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid #1e293b;
+        padding: 16px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      header h1 {
+        margin: 0;
+        font-size: 1.5rem;
+        color: #38bdf8;
+      }
+
+      nav a {
+        color: #cbd5e1;
+        text-decoration: none;
+        margin-left: 20px;
+        font-weight: 600;
+        transition: color 0.2s;
+      }
+
+      nav a:hover {
+        color: #38bdf8;
+      }
+
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 40px 20px;
+      }
+
+      h2 {
+        font-size: 1.75rem;
+        margin-bottom: 20px;
+        border-left: 4px solid #38bdf8;
+        padding-left: 12px;
+      }
+
+      /* Responsive Product Grid */
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 24px;
+        margin-bottom: 60px;
+      }
+
+      .card {
+        background: #1e293b;
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        border: 1px solid #334155;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+      }
+
+      .card img {
+        width: 100%;
+        height: 240px;
+        object-fit: cover;
+        background-color: #020617;
+      }
+
+      .card-body {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .card-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .price-tag {
+        color: #38bdf8;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+
+      .buy-button {
+        display: block;
+        text-align: center;
+        padding: 12px 16px;
+        background: linear-gradient(135deg, #0284c7, #2563eb);
+        color: #ffffff;
+        text-decoration: none;
+        border-radius: 8px;
+        font-weight: 700;
+        transition: opacity 0.2s;
+      }
+
+      .buy-button:hover {
+        opacity: 0.9;
+      }
+
+      /* Audio Tracks Grid */
+      .audio-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 16px;
+      }
+
+      .audio-item {
+        background: #1e293b;
+        padding: 14px;
+        border-radius: 10px;
+        border: 1px solid #334155;
+        transition: border-color 0.2s;
+      }
+
+      .audio-item.playing {
+        border-color: #38bdf8;
+      }
+
+      .audio-item p {
+        margin: 0 0 8px 0;
+        font-size: 0.9rem;
+        color: #94a3b8;
+        font-weight: 600;
+      }
+
+      audio {
+        width: 100%;
+        height: 36px;
+      }
+
+      /* Floating Back to Top Button */
+      .back-to-top {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        background: #38bdf8;
+        color: #0f172a;
+        padding: 12px 16px;
+        border-radius: 50px;
+        text-decoration: none;
+        font-weight: 800;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        transition: transform 0.2s;
+      }
+
+      .back-to-top:hover {
+        transform: scale(1.08);
+      }
+    </style>
+  </head>
+  <body id="top">
+    <header>
+      <h1>₹3 Store</h1>
+      <nav>
+        <a href="#products">Products</a>
+        <a href="#audio">Audio Ads</a>
+      </nav>
+    </header>
+
+    <div class="container">
+      <section id="products">
+        <h2>Featured Items</h2>
+        <div class="product-grid">
+          <div class="card">
+            <img src="iphone 18promax.jpg" alt="iPhone 18 Pro Max">
+            <div class="card-body">
+              <div>
+                <h3 class="card-title">iPhone 18 Pro Max</h3>
+                <span class="price-tag">₹333.33</span>
+              </div>
+              <a href="https://buy.stripe.com/test_3cI5kEfa7gKVbNb18E77O03" class="buy-button">Buy Now</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="airpods.jpg" alt="AirPods 5">
+            <div class="card-body">
+              <div>
+                <h3 class="card-title">AirPods 5</h3>
+                <span class="price-tag">₹133.33</span>
+              </div>
+              <a href="https://buy.stripe.com/test_5kQ14o5zx7aleZn3gM77O04" class="buy-button">Buy Now</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="helicopter.jpg" alt="Helicopter">
+            <div class="card-body">
+              <div>
+                <h3 class="card-title">Helicopter</h3>
+                <span class="price-tag">₹33,333.33</span>
+              </div>
+              <a href="https://buy.stripe.com/test_cNifZie63bqB9F35oU77O05" class="buy-button">Buy Now</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="piano.jpg" alt="Pianos">
+            <div class="card-body">
+              <div>
+                <h3 class="card-title">Pianos</h3>
+                <span class="price-tag">₹3,333.33</span>
+              </div>
+              <a href="https://buy.stripe.com/test_28EaEY8LJgKV5oN04A77O06" class="buy-button">Buy Now</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="privatejets.jpg" alt="Private Jets">
+            <div class="card-body">
+              <div>
+                <h3 class="card-title">Private Jets</h3>
+                <span class="price-tag">₹333,333.33</span>
+              </div>
+              <a href="https://buy.stripe.com/test_00w8wQ0fdcuFeZn4kQ77O07" class="buy-button">Buy Now</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="jet2holidyas.jpg" alt="Jet 2 holidays">
+            <div class="card-body">
+              <div>
+                <h3 class="card-title">Jet 2 Holidays</h3>
+                <span class="price-tag">₹333.33</span>
+              </div>
+              <a href="https://buy.stripe.com/test_3cI9AU7HFdyJdVj4kQ77O08" class="buy-button">Buy Now</a>
+            </div>
+          </div>
+
+          <div class="card">
+            <img src="mansion.jpg" alt="Mansion">
+            <div class="card-body">
+              <div>
+                <h3 class="card-title">Mansion</h3>
+                <span class="price-tag">₹3,333,333.33</span>
+              </div>
+              <a href="https://buy.stripe.com/test_5kQfZi7HF3Y9eZn6sY77O09" class="buy-button">Buy Now</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="audio">
+        <h2>Luxury Audio Previews</h2>
+        <div class="audio-grid">
+          <div class="audio-item">
+            <p>Main Audio</p>
+            <audio controls src="AUDIO.mp3"></audio>
+          </div>
+          <div class="audio-item">
+            <p>Commercial Preview 1</p>
+            <audio controls src="voice_preview_aaditya - luxury ads and commercials (1).mp3"></audio>
+          </div>
+          <div class="audio-item">
+            <p>Commercial Preview 2</p>
+            <audio controls src="voice_preview_aaditya - luxury ads and commercials (2).mp3"></audio>
+          </div>
+          <div class="audio-item">
+            <p>Commercial Preview 3</p>
+            <audio controls src="voice_preview_aaditya - luxury ads and commercials (3).mp3"></audio>
+          </div>
+          <div class="audio-item">
+            <p>Commercial Preview 4</p>
+            <audio controls src="voice_preview_aaditya - luxury ads and commercials (4).mp3"></audio>
+          </div>
+          <div class="audio-item">
+            <p>Commercial Preview 5</p>
+            <audio controls src="voice_preview_aaditya - luxury ads and commercials (5).mp3"></audio>
+          </div>
+          <div class="audio-item">
+            <p>Commercial Preview 6</p>
+            <audio controls src="voice_preview_aaditya - luxury ads and commercials (6).mp3"></audio>
+          </div>
+          <div class="audio-item">
+            <p>Commercial Preview 7</p>
+            <audio controls src="voice_preview_aaditya - luxury ads and commercials (7).mp3"></audio>
+          </div>
+          <div class="audio-item">
+            <p>Commercial Preview 8</p>
+            <audio controls src="voice_preview_aaditya - luxury ads and commercials (8).mp3"></audio>
+          </div>
+          <div class="audio-item">
+            <p>Commercial Preview 9</p>
+            <audio controls src="voice_preview_aaditya - luxury ads and commercials (9).mp3"></audio>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <a href="#top" class="back-to-top">↑ Top</a>
+
+    <script>
+      const players = document.querySelectorAll('audio');
+
+      players.forEach((player) => {
+        player.addEventListener('play', () => {
+          players.forEach((other) => {
+            if (other !== player) {
+              other.pause();
+            }
+          });
+          player.closest('.audio-item').classList.add('playing');
+        });
+
+        player.addEventListener('pause', () => {
+          player.closest('.audio-item').classList.remove('playing');
+        });
+
+        player.addEventListener('ended', () => {
+          player.closest('.audio-item').classList.remove('playing');
+        });
+      });
+    </script>
